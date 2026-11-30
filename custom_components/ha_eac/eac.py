@@ -216,7 +216,7 @@ class EACClient:
                                 active_meter = EACClient.ActiveMeter(spId=sp_id)
                                 for measurement in conf.get('mcList', []):
                                     #print(f"  - Measurement Type: {measurement.get('type')}")
-                                    if measurement.get('type') == 'S-KWH-NET-IMP-MMTR':
+                                    if measurement.get('type') == 'S-KWH-NET-IMP-MMTR' or measurement.get('type') == 'S-KWH-24H':
                                         active_measurement_id = measurement.get('id')
                                         #print("    → Found active S-KWH-NET-IMP-MMTR measurement, ID:", active_measurement_id)
                                         active_meter.mcId_Imp = active_measurement_id
