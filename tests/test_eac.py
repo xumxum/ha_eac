@@ -25,6 +25,6 @@ def test_eac_fetch_data(client):
     # Replace fetch_data() with the actual method name on EACClient (e.g. login(), get_meter_data(), etc.)
     data = client.fetchMetersData()
     pprint(data)
-    assert data is not None
-    assert data.spId is not None
-    assert data.imp is not None
+    assert data is not None and isinstance(data, list)
+    assert data[0].spId is not None
+    assert data[0].imp is not None
